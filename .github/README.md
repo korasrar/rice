@@ -194,6 +194,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 |---|---|
 | les couleurs et tailles de la barre | `~/.config/quickshell/Theme.qml` |
 | les raccourcis et animations | `~/.config/hypr/hyprland.lua` |
+| le thème de LibreWolf | `~/.config/rice/librewolf/` : `chrome/` et `user.js`, à lier dans le dossier du profil (`about:support`) |
 | les couleurs de `spotatui` | `~/.config/rice/spotatui-theme.yml`, à recopier dans `~/.config/spotatui/config.yml` |
 | le fond d'écran | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>, images dans `~/Pictures/wallpaper` |
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |

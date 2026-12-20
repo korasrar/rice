@@ -52,6 +52,7 @@ lib32-libpulse
 lib32-nvidia-utils
 lib32-vulkan-icd-loader
 libreoffice-fresh
+librewolf
 linux
 linux-firmware
 linux-headers
