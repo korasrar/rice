@@ -26,7 +26,7 @@
 | **Notifications** | dunst |
 | **Lanceur** | rofi |
 | **Terminal** | kitty |
-| **Verrouillage** | hyprlock, façon ly |
+| **Verrouillage** | hyprlock, façon ly, et hypridle pour l'automatique |
 | **Fond d'écran** | hyprpaper, avec Fluttershy |
 | **Police** | JetBrainsMono Nerd Font |
 
@@ -75,7 +75,7 @@ Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, lumin
 **1. Les paquets**
 
 ```sh
-sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock bluez dunst rofi kitty \
+sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock hypridle bluez dunst rofi kitty \
     fastfetch playerctl brightnessctl grim slurp wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```

@@ -31,6 +31,7 @@ gnome-themes-extra
 gnome-tweaks
 grim
 grub
+hypridle
 hyprland
 hyprlock
 hyprpaper
