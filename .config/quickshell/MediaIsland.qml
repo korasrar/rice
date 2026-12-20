@@ -133,6 +133,11 @@ Island {
             Label { anchors { right: parent.right; bottom: parent.bottom } font.pixelSize: 11; color: Theme.dim; text: Media.time(root.player?.length ?? 0) }
         }
 
+        LyricsView {
+            width: parent.width
+            visible: Lyrics.lines.length > 0
+        }
+
         // Choix du lecteur
         Flow {
             width: parent.width

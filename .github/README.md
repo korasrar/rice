@@ -40,7 +40,8 @@
 ```
 
 - **À gauche** : workspaces, volume, micro et tray. La molette règle le son, le clic droit le coupe.
-- **Au centre** : le lecteur de musique, avec un visualiseur audio en fond. Un clic le déplie, avec la pochette, la progression et le choix du lecteur.
+- **Au centre** : le lecteur de musique, avec un visualiseur audio en fond. Un clic le déplie, avec la pochette, la progression, les paroles synchronisées et le choix du lecteur.
+  Les paroles viennent de [lrclib.net](https://lrclib.net) : le titre et l'artiste y sont envoyés quand le lecteur est déplié.
 - **À droite** : Wi-Fi, RAM, batterie et horloge. Passe la souris sur l'heure, un calendrier apparaît ♪
 
 ### L'overview
