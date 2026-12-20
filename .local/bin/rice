@@ -12,6 +12,7 @@ PATHS=(
     .config/systemd/user/rice-save.service .config/systemd/user/rice-save.timer
     .local/bin/rice
     scripts
+    .github
     Pictures/wallpaper
 )
 
