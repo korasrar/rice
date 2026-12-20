@@ -24,13 +24,14 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/scripts/spotify-notify.sh")
 end)
 
-hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
+hl.exec_cmd("~/scripts/theme.sh")
 
 -----------------------------
 --- ENVIRONMENT VARIABLES ---
 -----------------------------
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "catppucin-latte-pink-cursors")
+hl.env("XCURSOR_THEME", "catppuccin-latte-pink-cursors")
+hl.env("HYPRCURSOR_THEME", "catppuccin-latte-pink-cursors")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 ---------------------

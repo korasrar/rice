@@ -28,6 +28,7 @@
 | **Terminal** | kitty |
 | **Verrouillage** | hyprlock, façon ly, et hypridle pour l'automatique |
 | **Fond d'écran** | hyprpaper, avec Fluttershy |
+| **Curseur** | [Catppuccin Latte Pink](https://github.com/catppuccin/cursors), dans `~/.icons` |
 | **Police** | JetBrainsMono Nerd Font |
 
 ### La barre, en trois îlots
@@ -178,6 +179,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
 | les notifications | `~/.config/quickshell/NotifCard.qml` |
 | les couleurs du terminal | `~/.config/kitty/current-theme.conf` |
+| les applications GTK | `~/.config/gtk-4.0/gtk.css` et `~/.config/gtk-3.0/gtk.css` |
 | le prompt (powerlevel10k) | `~/.p10k.zsh` |
 
 La barre se recharge toute seule à chaque enregistrement ♡

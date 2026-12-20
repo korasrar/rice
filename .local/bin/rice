@@ -14,6 +14,7 @@ PATHS=(
     scripts
     .github
     .p10k.zsh
+    .config/gtk-3.0/gtk.css .config/gtk-4.0/gtk.css
     Pictures/wallpaper
 )
 
