@@ -26,6 +26,7 @@
 | **Notifications** | dunst |
 | **Lanceur** | rofi |
 | **Terminal** | kitty |
+| **Verrouillage** | hyprlock, façon ly |
 | **Fond d'écran** | hyprpaper, avec Fluttershy |
 | **Police** | JetBrainsMono Nerd Font |
 
@@ -52,7 +53,7 @@ Tous les workspaces d'un coup, avec les fenêtres en direct. <kbd>Super</kbd> + 
 
 ### Le panneau de contrôle
 
-Wi-Fi, ne pas déranger, volume (même par application), micro, luminosité et alimentation. <kbd>Super</kbd> + <kbd>A</kbd>, ou l'icône tout à droite de la barre.
+Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, luminosité et alimentation. <kbd>Super</kbd> + <kbd>A</kbd>, ou l'icône tout à droite de la barre.
 
 ### La palette
 
@@ -74,7 +75,7 @@ Wi-Fi, ne pas déranger, volume (même par application), micro, luminosité et a
 **1. Les paquets**
 
 ```sh
-sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper dunst rofi kitty \
+sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock bluez dunst rofi kitty \
     fastfetch playerctl brightnessctl grim slurp wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
@@ -106,6 +107,12 @@ git --git-dir=$HOME/.dotfiles --work-tree=$HOME checkout
 systemctl --user enable --now rice-save.timer
 ```
 
+Et le Bluetooth :
+
+```sh
+sudo systemctl enable --now bluetooth
+```
+
 **4. Reconnecte-toi à Hyprland**, et voilà ! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
 
 <details>
@@ -132,6 +139,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>R</kbd> | lanceur d'applications |
 | <kbd>Super</kbd> + <kbd>Tab</kbd> | overview |
 | <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
+| <kbd>Super</kbd> + <kbd>L</kbd> | verrouiller |
 | <kbd>Super</kbd> + <kbd>N</kbd> | navigateur |
 | <kbd>Super</kbd> + <kbd>E</kbd> | fichiers |
 | <kbd>Super</kbd> + <kbd>T</kbd> | VS Code |
@@ -155,6 +163,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | les couleurs et tailles de la barre | `~/.config/quickshell/Theme.qml` |
 | les raccourcis et animations | `~/.config/hypr/hyprland.lua` |
 | le fond d'écran | `~/.config/hypr/hyprpaper.conf` |
+| l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
 | les notifications | `~/.config/dunst/dunstrc` |
 
 La barre se recharge toute seule à chaque enregistrement ♡

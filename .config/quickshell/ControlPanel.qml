@@ -18,9 +18,10 @@ Column {
     readonly property var streams: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioOutStream)
     readonly property WifiDevice wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property BluetoothAdapter bluetooth: Bluetooth.defaultAdapter
+    readonly property string lockScript: Quickshell.env("HOME") + "/scripts/lock.sh"
     readonly property real tileWidth: (width - 8) / 2
 
-    property bool wifiList: false
+    property string list: "" // liste dépliée : "wifi" ou "bluetooth"
     property bool dnd: false
     property real brightness: -1 // -1 : pas de rétroéclairage
     property string armed: ""    // action d'alimentation en attente de confirmation
@@ -68,7 +69,7 @@ Column {
             active: Networking.wifiEnabled
             expandable: Networking.wifiEnabled && root.wifi !== null
             onClicked: Networking.wifiEnabled = !Networking.wifiEnabled
-            onExpandClicked: root.wifiList = !root.wifiList
+            onExpandClicked: root.list = root.list === "wifi" ? "" : "wifi"
         }
         Tile {
             width: root.tileWidth
@@ -85,15 +86,23 @@ Column {
             title: "Bluetooth"
             subtitle: root.bluetooth?.devices.values.find(d => d.connected)?.name ?? (root.bluetooth?.enabled ? "activé" : "désactivé")
             active: root.bluetooth?.enabled ?? false
+            expandable: root.bluetooth?.enabled ?? false
             onClicked: root.bluetooth.enabled = !root.bluetooth.enabled
+            onExpandClicked: root.list = root.list === "bluetooth" ? "" : "bluetooth"
         }
     }
 
     Loader {
         width: parent.width
-        active: root.wifiList && Networking.wifiEnabled && root.wifi !== null
+        active: root.list === "wifi" && Networking.wifiEnabled && root.wifi !== null
         visible: active
         sourceComponent: WifiList { device: root.wifi }
+    }
+    Loader {
+        width: parent.width
+        active: root.list === "bluetooth" && (root.bluetooth?.enabled ?? false)
+        visible: active
+        sourceComponent: BluetoothList { adapter: root.bluetooth }
     }
 
     Column {
@@ -166,6 +175,7 @@ Column {
         spacing: 8
         Repeater {
             model: [
+                { id: "lock", icon: "\uf023", label: "Verrou" },
                 { id: "suspend", icon: "\uf186", label: "Veille" },
                 { id: "logout", icon: "\uf2f5", label: "Quitter" },
                 { id: "reboot", icon: "\uf021", label: "Relancer" },
@@ -175,7 +185,7 @@ Column {
                 id: power
                 required property var modelData
                 readonly property bool armed: root.armed === modelData.id
-                width: (root.width - 24) / 4
+                width: (root.width - 32) / 5
                 height: 44
                 radius: Theme.radius
                 color: armed ? Theme.accent : powerArea.containsMouse ? Theme.border : Theme.raised
@@ -192,6 +202,11 @@ Column {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
+                        if (power.modelData.id === "lock") {
+                            Panels.close();
+                            Quickshell.execDetached([root.lockScript]);
+                            return;
+                        }
                         if (!power.armed) {
                             root.armed = power.modelData.id;
                             disarm.restart();
@@ -200,6 +215,7 @@ Column {
                         root.armed = "";
                         Panels.close();
                         if (power.modelData.id === "logout") Hyprland.dispatch(Hyprland.usingLua ? "hl.dsp.exit()" : "exit");
+                        else if (power.modelData.id === "suspend") Quickshell.execDetached([root.lockScript, "suspend"]);
                         else Quickshell.execDetached(["systemctl", power.modelData.id]);
                     }
                 }

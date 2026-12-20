@@ -3,6 +3,7 @@ audacity
 awww
 base
 base-devel
+bluez
 brightnessctl
 btop
 bun
@@ -31,6 +32,7 @@ gnome-tweaks
 grim
 grub
 hyprland
+hyprlock
 hyprpaper
 hyprpicker
 imagemagick

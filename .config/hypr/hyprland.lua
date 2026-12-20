@@ -177,6 +177,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("flatpak run com.saivert.pwvucontrol"
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill -9 -x 'qs|quickshell'; qs -d")) -- -9 : un arrêt normal peut planter et relancer un doublon
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("qs ipc call overview toggle"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/scripts/lock.sh"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call controls toggle"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/scripts/screenarea.sh"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("kitty", { float = true, size = { 800, 500 } }))
