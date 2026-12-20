@@ -27,7 +27,7 @@
 | **Lanceur** | Quickshell |
 | **Terminal** | kitty |
 | **Verrouillage** | hyprlock, façon ly, et hypridle pour l'automatique |
-| **Fond d'écran** | hyprpaper, avec Fluttershy |
+| **Fond d'écran** | awww, avec Fluttershy |
 | **Curseur** | [Catppuccin Latte Pink](https://github.com/catppuccin/cursors), dans `~/.icons` |
 | **Police** | JetBrainsMono Nerd Font |
 
@@ -96,7 +96,7 @@ L'historique est dans le panneau de contrôle. Un point rose sur son icône sign
 **1. Les paquets**
 
 ```sh
-sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock hypridle bluez kitty \
+sudo pacman -S --needed git github-cli hyprland quickshell awww hyprlock hypridle bluez kitty \
     fastfetch playerctl brightnessctl grim slurp jq ffmpeg wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
@@ -167,6 +167,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>Tab</kbd> | overview |
 | <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | historique du presse-papiers |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | choisir le fond d'écran |
 | <kbd>Super</kbd> + <kbd>L</kbd> | verrouiller |
 | <kbd>Super</kbd> + <kbd>N</kbd> | navigateur |
 | <kbd>Super</kbd> + <kbd>E</kbd> | fichiers |
@@ -192,7 +193,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 |---|---|
 | les couleurs et tailles de la barre | `~/.config/quickshell/Theme.qml` |
 | les raccourcis et animations | `~/.config/hypr/hyprland.lua` |
-| le fond d'écran | `~/.config/hypr/hyprpaper.conf` |
+| le fond d'écran | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>, images dans `~/Pictures/wallpaper` |
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
 | les notifications | `~/.config/quickshell/NotifCard.qml` |
 | les couleurs du terminal | `~/.config/kitty/current-theme.conf` |

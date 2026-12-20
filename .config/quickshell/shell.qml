@@ -27,17 +27,22 @@ ShellRoot {
                 active: Panels.isOpen("capture", scope.modelData.name)
                 CaptureMenu { screen: scope.modelData }
             }
+            LazyLoader {
+                active: Panels.isOpen("wallpaper", scope.modelData.name)
+                WallpaperPicker { screen: scope.modelData }
+            }
         }
     }
 
     NotifPopups {}
 
-    // qs ipc call <media|controls|overview|launcher|clipboard|capture> toggle
+    // qs ipc call <media|controls|overview|launcher|clipboard|capture|wallpaper> toggle
     IpcHandler { target: "media"; function toggle(): void { Panels.toggle("media", ""); } }
     IpcHandler { target: "controls"; function toggle(): void { Panels.toggle("controls", ""); } }
     IpcHandler { target: "overview"; function toggle(): void { Panels.toggle("overview", ""); } }
     IpcHandler { target: "launcher"; function toggle(): void { Panels.toggle("launcher", ""); } }
     IpcHandler { target: "clipboard"; function toggle(): void { Panels.toggle("clipboard", ""); } }
+    IpcHandler { target: "wallpaper"; function toggle(): void { Panels.toggle("wallpaper", ""); } }
     IpcHandler {
         target: "capture"
         function toggle(): void { Panels.toggle("capture", ""); }

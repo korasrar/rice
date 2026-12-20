@@ -18,7 +18,7 @@ local nav = "brave"
 --- AUTOSTART ---
 -----------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("~/scripts/wallpaper.sh")
     hl.exec_cmd("qs")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("command -v cliphist && wl-paste --type text --watch cliphist store")
@@ -174,6 +174,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill -9 -x 'qs|quickshell'; qs -d")) -- -9 : un arrêt normal peut planter et relancer un doublon
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("qs ipc call overview toggle"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/scripts/lock.sh"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call controls toggle"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/scripts/capture.sh zone"))
