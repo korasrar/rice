@@ -114,7 +114,13 @@ git --git-dir=$HOME/.dotfiles --work-tree=$HOME checkout
 > Si `checkout` refuse parce que des fichiers existent déjà, déplace-les ailleurs puis relance la commande.
 > N'utilise pas `--force` : tes anciennes configs seraient écrasées.
 
-**3. La sauvegarde automatique**
+**3. Les paquets restants et l'écran de connexion** (ly aux couleurs du rice)
+
+```sh
+~/scripts/setup.sh
+```
+
+**4. La sauvegarde automatique**
 
 ```sh
 systemctl --user enable --now rice-save.timer
@@ -126,7 +132,7 @@ Et le Bluetooth :
 sudo systemctl enable --now bluetooth
 ```
 
-**4. Reconnecte-toi à Hyprland**, et voilà ! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+**5. Reconnecte-toi à Hyprland**, et voilà ! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
 
 <details>
 <summary>Retrouver <b>tous</b> les paquets de ma machine</summary>
