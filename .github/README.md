@@ -63,7 +63,14 @@
 ```sh
 sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper dunst rofi kitty \
     fastfetch playerctl brightnessctl grim slurp wl-clipboard libnotify \
-    networkmanager upower wireplumber ttf-jetbrains-mono-nerd
+    networkmanager upower wireplumber flatpak ttf-jetbrains-mono-nerd
+```
+
+Et ce qui vient d'ailleurs : la police de kitty, le navigateur, VS Code et le mixeur audio.
+
+```sh
+yay -S --needed ttf-meslo-nerd-font-powerlevel10k brave-bin visual-studio-code-bin
+flatpak install flathub com.saivert.pwvucontrol
 ```
 
 **2. Les configs**
