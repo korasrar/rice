@@ -13,6 +13,7 @@ PATHS=(
     .local/bin/rice
     scripts
     .github
+    .p10k.zsh
     Pictures/wallpaper
 )
 
