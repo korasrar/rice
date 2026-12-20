@@ -95,6 +95,7 @@ ripgrep
 rofi
 slurp
 spotify-launcher
+spotify-player
 steam
 sudo
 sushi

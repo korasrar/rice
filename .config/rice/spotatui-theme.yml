@@ -1,0 +1,19 @@
+# À recopier dans ~/.config/spotatui/config.yml, qui n'est pas sauvegardé : il peut contenir des mots de passe
+theme:
+  preset: Custom
+  active: 216, 149, 177
+  banner: 216, 149, 177
+  error_border: 216, 110, 130
+  error_text: 216, 110, 130
+  hint: 184, 184, 184
+  hovered: 245, 245, 245
+  inactive: 96, 96, 96
+  playbar_background: 10, 10, 10
+  playbar_progress: 216, 149, 177
+  playbar_progress_text: 245, 245, 245
+  playbar_text: 245, 245, 245
+  selected: 216, 149, 177
+  text: 200, 200, 200
+  background: 10, 10, 10
+  header: 245, 245, 245
+  highlighted_lyrics: 216, 149, 177

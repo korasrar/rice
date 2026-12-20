@@ -168,6 +168,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | historique du presse-papiers |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | choisir le fond d'écran |
+| <kbd>Super</kbd> + <kbd>Z</kbd> | Spotify dans le terminal (`spotatui`) |
 | <kbd>Super</kbd> + <kbd>L</kbd> | verrouiller |
 | <kbd>Super</kbd> + <kbd>N</kbd> | navigateur |
 | <kbd>Super</kbd> + <kbd>E</kbd> | fichiers |
@@ -193,6 +194,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 |---|---|
 | les couleurs et tailles de la barre | `~/.config/quickshell/Theme.qml` |
 | les raccourcis et animations | `~/.config/hypr/hyprland.lua` |
+| les couleurs de `spotatui` | `~/.config/rice/spotatui-theme.yml`, à recopier dans `~/.config/spotatui/config.yml` |
 | le fond d'écran | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>, images dans `~/Pictures/wallpaper` |
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
 | les notifications | `~/.config/quickshell/NotifCard.qml` |

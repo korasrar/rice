@@ -11,6 +11,7 @@ neo4j-desktop
 openwhisper
 parsec-bin
 seanime
+spotatui-bin
 staruml
 ttf-meslo-nerd-font-powerlevel10k
 vagrant
