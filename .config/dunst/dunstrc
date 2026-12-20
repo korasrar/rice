@@ -1,0 +1,91 @@
+# ~/.config/dunst/dunstrc
+# Thème assorti à Hyprland/Waybar : noir + rose #d895b1 ✿
+
+[global]
+    monitor = 0
+    follow = mouse
+
+    # --- Géométrie ---
+    width = (280, 380)
+    height = (0, 220)
+    origin = top-right
+    offset = (13, 13)          # = gaps_out Hyprland
+    notification_limit = 5
+    gap_size = 8
+    corner_radius = 14
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+    frame_width = 3
+    separator_height = 0
+    separator_color = frame
+
+    # --- Barre de progression ---
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 340
+    progress_bar_corner_radius = 4
+    highlight = "#d895b1"
+
+    # --- Texte ---
+    font = JetBrainsMono Nerd Font Propo 10
+    line_height = 2
+    markup = full
+    format = "<b>%s</b> <span foreground='#d895b1'>♡</span>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = end
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = no
+
+    # --- Icônes ---
+    enable_recursive_icon_lookup = true
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 56
+    icon_corner_radius = 8
+
+    # --- Comportement ---
+    sticky_history = yes
+    history_length = 30
+    dmenu = /usr/bin/rofi -dmenu -p "♡ action"
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    ignore_dbusclose = false
+    layer = overlay
+    force_xwayland = false
+
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = close_all
+    mouse_right_click = close_current
+
+[urgency_low]
+    background = "#1f141ad0"
+    foreground = "#fff0f5"
+    frame_color = "#b07892"
+    highlight = "#d895b1"
+    format = "<b>%s</b> <span foreground='#8a6577'>·ᴗ·</span>\n%b"
+    timeout = 4
+
+[urgency_normal]
+    background = "#1f141ad0"
+    foreground = "#fff0f5"
+    frame_color = "#f2a7c8"
+    highlight = "#d895b1"
+    timeout = 6
+
+[urgency_critical]
+    background = "#2a0d18d8"
+    foreground = "#fff0f5"
+    frame_color = "#ff7aa8"
+    highlight = "#ff6b9d"
+    format = "<b>%s</b> <span foreground='#ff6b9d'>(｡•́︿•̀｡)</span>\n%b"
+    timeout = 0
+

@@ -1,0 +1,121 @@
+{
+    "position": "bottom",
+    "height": 30,
+    "margin-bottom": 13,
+    "width": 1280,
+    "modules-left": [
+        "tray",
+        "hyprland/workspaces",
+        "pulseaudio"
+    ],
+    "modules-center": [
+        "custom/spotify-prev",
+        "custom/spotify-play-pause",
+        "custom/spotify-next",
+        "custom/spotify"
+    ],
+    "modules-right": [
+        "network",
+        "power-profiles-daemon",
+        "memory",
+        "battery",
+        "clock"
+    ],
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}",
+        "format": "{:%H:%M} "
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "network": {
+        "format-wifi": "({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon} {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "flatpak run com.saivert.pwvucontrol"
+    },
+    "custom/spotify-prev": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "playerctl -p spotify previous"
+    },
+    "custom/spotify-play-pause": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "/home/koras/.config/waybar/scripts/spotify.py --type status",
+        "on-click": "playerctl -p spotify play-pause"
+    },
+    "custom/spotify-next": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "playerctl -p spotify next"
+    },
+    "custom/spotify": {
+        "format": "{}",
+        "return-type": "json",
+        "on-click": "playerctl -p spotify play-pause",
+        "on-scroll-up": "playerctl -p spotify next",
+        "on-scroll-down": "playerctl -p spotify previous",
+        "exec": "/home/koras/.config/waybar/scripts/spotify.py --type metadata"
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": 5,
+            "HDMI-A-1": 3
+        }
+    }
+}

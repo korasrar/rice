@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Versionne le rice dans un dépôt git bare (~/.dotfiles), sans déplacer les fichiers.
+set -euo pipefail
+
+export GIT_DIR="$HOME/.dotfiles" GIT_WORK_TREE="$HOME"
+
+# Fichiers et dossiers suivis, relatifs à ~
+PATHS=(
+    .config/hypr .config/quickshell .config/kitty .config/dunst
+    .config/rofi .config/fastfetch .config/waybar
+    .config/rice
+    .config/systemd/user/rice-save.service .config/systemd/user/rice-save.timer
+    .local/bin/rice
+    scripts
+    Pictures/wallpaper
+)
+
+usage() {
+    cat <<'EOF'
+rice save [message]            sauvegarde (commit + push si un dépôt distant existe)
+rice status                    fichiers modifiés depuis la dernière sauvegarde
+rice diff [fichier]            détail des modifications
+rice log [fichier]             historique
+rice restore <fichier> [id]    remet la dernière version sauvegardée, ou celle du commit <id>
+rice git <...>                 n'importe quelle commande git sur ce dépôt
+EOF
+}
+
+stage() {
+    mkdir -p "$HOME/.config/rice"
+    pacman -Qqen > "$HOME/.config/rice/packages.txt"
+    pacman -Qqem > "$HOME/.config/rice/packages-aur.txt" || true   # code 1 si aucun paquet AUR
+    local p
+    for p in "${PATHS[@]}"; do
+        # Un chemin supprimé mais encore suivi doit être enregistré comme supprimé
+        if [ -e "$HOME/$p" ] || [ -n "$(git -C "$HOME" ls-files -- "$p")" ]; then
+            git -C "$HOME" add -A -- "$p" ':(exclude,glob)**/*.bak*' ':(exclude,glob)**/__pycache__/**'
+        fi
+    done
+}
+
+commit() {
+    stage
+    if git -C "$HOME" diff --cached --quiet; then
+        echo "Rien de nouveau."
+    else
+        git -C "$HOME" commit -q -m "$1"
+        git -C "$HOME" log -1 --format='Sauvegardé : %h %s' --shortstat
+    fi
+}
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+    save)
+        commit "${*:-auto: $(date '+%Y-%m-%d %H:%M')}"
+        if git remote get-url origin >/dev/null 2>&1; then
+            git push -q -u origin HEAD
+        fi ;;
+    status) git -C "$HOME" status --short -- "${PATHS[@]}" ':(exclude,glob)**/*.bak*' ;;
+    diff)   git diff HEAD "$@" ;;
+    log)    git log --format='%C(yellow)%h%C(reset) %C(dim)%ad%C(reset) %s' --date=format:'%d/%m/%Y %H:%M' "$@" ;;
+    restore)
+        [ $# -ge 1 ] || { usage >&2; exit 1; }
+        file=$(realpath -ms -- "$1")
+        ref=$(git rev-parse --verify "${2:-HEAD}^{commit}")
+        git cat-file -e "$ref:${file#"$HOME"/}" || { echo "$1 absent de la version ${ref:0:7}" >&2; exit 1; }
+        # L'état actuel est sauvegardé d'abord : une restauration reste annulable
+        commit "avant restauration de ${file#"$HOME"/}"
+        git -C "$HOME" checkout "$ref" -- "$file"
+        echo "Restauré : ${file#"$HOME"/} (version ${ref:0:7})" ;;
+    git)    git "$@" ;;
+    help|-h|--help) usage ;;
+    *)      usage >&2; exit 1 ;;
+esac
