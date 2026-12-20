@@ -101,7 +101,7 @@ sudo pacman -S --needed git github-cli hyprland quickshell librewolf awww hyprlo
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
 
-Et ce qui vient d'ailleurs : la police de kitty, le navigateur, VS Code et le mixeur audio.
+Et ce qui vient d'ailleurs : la police de kitty, VS Code et le mixeur audio.
 
 ```sh
 yay -S --needed ttf-meslo-nerd-font-powerlevel10k visual-studio-code-bin
