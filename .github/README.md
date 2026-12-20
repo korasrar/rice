@@ -8,7 +8,6 @@
 ![Hyprland](https://img.shields.io/badge/Hyprland-0a0a0a?style=for-the-badge&logo=hyprland&logoColor=d895b1)
 ![Quickshell](https://img.shields.io/badge/Quickshell-0a0a0a?style=for-the-badge&logo=qt&logoColor=d895b1)
 
-<!-- Pour mettre ton GIF : remplace .github/assets/demo.gif en gardant le même nom -->
 <img src="assets/demo.gif" alt="Démo du rice" width="800">
 
 [Aperçu](#-aperçu) · [Installation](#-installation) · [Raccourcis](#-raccourcis) · [Personnaliser](#-personnaliser) · [Sauvegarde](#-sauvegarde)
