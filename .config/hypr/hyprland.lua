@@ -10,7 +10,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@59.94", position = "1920x0",
 --- MY PROGRAMS ---
 -------------------
 local terminal = "kitty"
-local fileManager = "nautilus"
+local fileManager = "nautilus --new-window"
 local menu = "rofi -show drun"
 local nav = "brave"
 
