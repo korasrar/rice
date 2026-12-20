@@ -76,5 +76,14 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         icon: "\uf1de"
         onClicked: root.controlsClicked()
+        // Notifications non lues
+        Rectangle {
+            anchors { right: parent.right; top: parent.top; margins: 1 }
+            visible: Notifs.unread > 0
+            width: 6
+            height: 6
+            radius: 3
+            color: Theme.accent
+        }
     }
 }

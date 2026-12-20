@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Change le volume et affiche une notification dunst avec barre de progression.
+# Change le volume et affiche une notification avec barre de progression.
 # Usage : volume.sh up|down|mute|micmute
 
 SINK=@DEFAULT_AUDIO_SINK@
@@ -15,9 +15,9 @@ esac
 
 if [ "$1" = micmute ]; then
     if wpctl get-volume "$SOURCE" | grep -q MUTED; then
-        notify-send -a volume -h string:x-dunst-stack-tag:mic "󰍭  Micro" "coupé (˘･_･˘)"
+        notify-send -e -a volume -h string:x-dunst-stack-tag:mic "󰍭  Micro" "coupé (˘･_･˘)"
     else
-        notify-send -a volume -h string:x-dunst-stack-tag:mic "󰍬  Micro" "activé ♪"
+        notify-send -e -a volume -h string:x-dunst-stack-tag:mic "󰍬  Micro" "activé ♪"
     fi
     exit 0
 fi
@@ -35,7 +35,7 @@ else
     icon="󰕿"; text="${vol}%"
 fi
 
-notify-send -a volume -t 1500 \
+notify-send -e -a volume -t 1500 \
     -h string:x-dunst-stack-tag:volume \
     -h int:value:"$vol" \
     "$icon  Volume" "$text"

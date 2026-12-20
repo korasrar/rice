@@ -9,7 +9,7 @@ PanelWindow {
 
     anchors { left: true; right: true; top: true }
     // Hauteur fixe pour laisser les îlots grandir ; le masque laisse passer les clics ailleurs
-    implicitHeight: 760
+    implicitHeight: 940
     exclusiveZone: Theme.barHeight + Theme.margin
     color: "transparent"
     // Clavier nécessaire pour Échap et le mot de passe Wi-Fi

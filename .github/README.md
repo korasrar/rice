@@ -23,8 +23,8 @@
 |---|---|
 | **Compositeur** | Hyprland, config en Lua |
 | **Barre** | Quickshell, faite maison |
-| **Notifications** | dunst |
-| **Lanceur** | rofi |
+| **Notifications** | Quickshell |
+| **Lanceur** | Quickshell |
 | **Terminal** | kitty |
 | **Verrouillage** | hyprlock, façon ly, et hypridle pour l'automatique |
 | **Fond d'écran** | hyprpaper, avec Fluttershy |
@@ -55,6 +55,18 @@ Tous les workspaces d'un coup, avec les fenêtres en direct. <kbd>Super</kbd> + 
 
 Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, luminosité et alimentation. <kbd>Super</kbd> + <kbd>A</kbd>, ou l'icône tout à droite de la barre.
 
+### Le launcher
+
+<kbd>Super</kbd> + <kbd>R</kbd>, puis tape : il trouve les applications, les fenêtres ouvertes, et fait les calculs. <kbd>Entrée</kbd> lance, ou copie le résultat.
+
+### Les notifications
+
+- **Clic** : ouvrir
+- **Clic droit** : fermer
+- **Souris dessus** : elle attend
+
+L'historique est dans le panneau de contrôle. Un point rose sur son icône signale les non lues.
+
 ### La palette
 
 | | Couleur | Pour |
@@ -75,7 +87,7 @@ Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, lumin
 **1. Les paquets**
 
 ```sh
-sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock hypridle bluez dunst rofi kitty \
+sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock hypridle bluez kitty \
     fastfetch playerctl brightnessctl grim slurp wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
@@ -164,7 +176,8 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | les raccourcis et animations | `~/.config/hypr/hyprland.lua` |
 | le fond d'écran | `~/.config/hypr/hyprpaper.conf` |
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
-| les notifications | `~/.config/dunst/dunstrc` |
+| les notifications | `~/.config/quickshell/NotifCard.qml` |
+| les couleurs du terminal | `~/.config/kitty/current-theme.conf` |
 
 La barre se recharge toute seule à chaque enregistrement ♡
 

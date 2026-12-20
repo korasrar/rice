@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Notification dunst à chaque changement de musique sur Spotify (via MPRIS/playerctl).
+# Notification à chaque changement de musique sur Spotify (via MPRIS/playerctl).
 # Lancé au démarrage de Hyprland. Une seule instance à la fois.
 
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/spotify-notify.lock"
@@ -28,10 +28,10 @@ while true; do
         body="<i>${artist}</i>"
         [ -n "$album" ] && body+="\n<span foreground='#8a6577'>${album}</span>"
 
-        # Échappe les & des titres pour le markup Pango
-        title=${title//&/&amp;}; body=${body//&/&amp;}
+        # Seul le corps accepte du balisage : on y échappe les &
+        body=${body//&/&amp;}
 
-        notify-send -a Spotify -i "$icon" \
+        notify-send -e -a Spotify -i "$icon" \
             -h string:x-dunst-stack-tag:spotify \
             "♪  $title" "$body"
     done

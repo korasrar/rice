@@ -22,7 +22,6 @@ Column {
     readonly property real tileWidth: (width - 8) / 2
 
     property string list: "" // liste dépliée : "wifi" ou "bluetooth"
-    property bool dnd: false
     property real brightness: -1 // -1 : pas de rétroéclairage
     property string armed: ""    // action d'alimentation en attente de confirmation
 
@@ -49,14 +48,8 @@ Column {
         onTriggered: Quickshell.execDetached(["brightnessctl", "-q", "-c", "backlight", "-e4", "-n2", "set", Math.round(root.brightness * 100) + "%"])
     }
 
-    // --- Ne pas déranger ---
-    Process {
-        id: readDnd
-        command: ["dunstctl", "is-paused"]
-        running: true
-        stdout: StdioCollector { onStreamFinished: root.dnd = text.trim() === "true" }
-    }
-    Process { id: toggleDnd; command: ["dunstctl", "set-paused", "toggle"]; onExited: readDnd.running = true }
+    // Ouvrir le panneau vaut lecture
+    Component.onCompleted: Notifs.unread = 0
 
     Flow {
         width: parent.width
@@ -73,11 +66,11 @@ Column {
         }
         Tile {
             width: root.tileWidth
-            icon: root.dnd ? "\uf1f6" : "\uf0f3"
+            icon: Notifs.dnd ? "\uf1f6" : "\uf0f3"
             title: "Ne pas déranger"
-            subtitle: root.dnd ? "activé" : "désactivé"
-            active: root.dnd
-            onClicked: toggleDnd.running = true
+            subtitle: Notifs.dnd ? "activé" : "désactivé"
+            active: Notifs.dnd
+            onClicked: Notifs.dnd = !Notifs.dnd
         }
         Tile {
             width: root.tileWidth
@@ -163,6 +156,41 @@ Column {
                     onIconClicked: if (modelData.audio) modelData.audio.muted = !modelData.audio.muted
                 }
             }
+        }
+    }
+
+    Rectangle { width: parent.width; height: 1; color: Theme.border }
+
+    // --- Historique des notifications ---
+    Item {
+        width: parent.width
+        height: 24
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Notifs.history.length > 0 ? "Notifications" : "Aucune notification"
+            font.pixelSize: 12
+            color: Notifs.history.length > 0 ? Theme.text : Theme.dim
+        }
+        NotifButton {
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            visible: Notifs.history.length > 0
+            text: "Tout effacer"
+            onClicked: Notifs.clear()
+        }
+    }
+    ListView {
+        visible: count > 0
+        width: parent.width
+        height: Math.min(contentHeight, 220)
+        spacing: 6
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        model: ScriptModel { values: Notifs.history }
+        delegate: NotifCard {
+            required property var modelData
+            width: ListView.view.width
+            entry: modelData
+            inHistory: true
         }
     }
 

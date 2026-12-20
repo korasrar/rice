@@ -11,14 +11,13 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@59.94", position = "1920x0",
 -------------------
 local terminal = "kitty"
 local fileManager = "nautilus --new-window"
-local menu = "rofi -show drun"
+local menu = "qs ipc call launcher toggle"
 local nav = "brave"
 
 -----------------
 --- AUTOSTART ---
 -----------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dunst")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("qs")
     hl.exec_cmd("hypridle")
@@ -133,16 +132,9 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "easeOut
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slide bottom" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slide bottom" })
 
--- Dunst : glisse depuis la droite avec un petit rebond
+-- Panneaux (overview, launcher, notifications) : fondu
 hl.curve("cuteBounce", { type = "bezier", points = { { 0.34, 1.4 }, { 0.64, 1 } } })
 hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "cuteBounce", style = "fade" })
-hl.layer_rule({
-    name      = "dunst-slide",
-    match     = { namespace = "^notifications$" },
-    animation = "slide right",
-    blur      = true,
-    ignore_alpha = 0.1,   -- pas de flou dans les coins arrondis transparents
-})
 
 ----------------
 --- GESTURES ---

@@ -28,10 +28,6 @@ PanelWindow {
         Panels.close();
         dispatch(`hl.dsp.focus({ workspace = ${id} })`, `workspace ${id}`);
     }
-    function focusWindow(t) {
-        Panels.close();
-        dispatch(`hl.dsp.focus({ window = "address:0x${t.address}" })`, `focuswindow address:0x${t.address}`);
-    }
     function sendTo(t, id) {
         dispatch(`hl.dsp.window.move({ workspace = ${id}, window = "address:0x${t.address}", follow = false })`,
             `movetoworkspacesilent ${id},address:0x${t.address}`);
@@ -96,7 +92,7 @@ PanelWindow {
                     dropTarget: grid.dropId === modelData
                     onHovered: win.selected = modelData
                     onChosen: win.goTo(modelData)
-                    onWindowChosen: t => win.focusWindow(t)
+                    onWindowChosen: t => Panels.focusWindow(t)
                     onWindowDragged: (x, y) => grid.dropId = grid.idAt(x, y)
                     onWindowDropped: t => {
                         if (grid.dropId > 0 && grid.dropId !== modelData) win.sendTo(t, grid.dropId);
