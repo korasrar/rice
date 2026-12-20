@@ -96,7 +96,7 @@ L'historique est dans le panneau de contrôle. Un point rose sur son icône sign
 **1. Les paquets**
 
 ```sh
-sudo pacman -S --needed git github-cli hyprland quickshell awww hyprlock hypridle bluez kitty \
+sudo pacman -S --needed git github-cli hyprland quickshell librewolf awww hyprlock hypridle bluez kitty \
     fastfetch playerctl brightnessctl grim slurp jq ffmpeg wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
@@ -104,7 +104,7 @@ sudo pacman -S --needed git github-cli hyprland quickshell awww hyprlock hypridl
 Et ce qui vient d'ailleurs : la police de kitty, le navigateur, VS Code et le mixeur audio.
 
 ```sh
-yay -S --needed ttf-meslo-nerd-font-powerlevel10k brave-bin visual-studio-code-bin
+yay -S --needed ttf-meslo-nerd-font-powerlevel10k visual-studio-code-bin
 flatpak install flathub com.saivert.pwvucontrol
 ```
 

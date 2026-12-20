@@ -12,7 +12,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@59.94", position = "1920x0",
 local terminal = "kitty"
 local fileManager = "nautilus --new-window"
 local menu = "qs ipc call launcher toggle"
-local nav = "brave"
+local nav = "librewolf"
 
 -----------------
 --- AUTOSTART ---
