@@ -40,7 +40,7 @@
 ```
 
 - **À gauche** : workspaces, volume, micro et tray. La molette règle le son, le clic droit le coupe.
-- **Au centre** : le lecteur de musique. Un clic le déplie, avec la pochette, la progression et le choix du lecteur.
+- **Au centre** : le lecteur de musique, avec un visualiseur audio en fond. Un clic le déplie, avec la pochette, la progression et le choix du lecteur.
 - **À droite** : Wi-Fi, RAM, batterie et horloge. Passe la souris sur l'heure, un calendrier apparaît ♪
 
 ### L'overview

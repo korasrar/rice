@@ -24,6 +24,13 @@ Island {
         onClicked: root.toggled()
     }
 
+    Visualizer {
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1 }
+        height: root.expanded ? 90 : Theme.barHeight - 4
+        visible: root.player !== null
+        Behavior on height { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutQuint } }
+    }
+
     Label {
         id: idle
         visible: !root.player
