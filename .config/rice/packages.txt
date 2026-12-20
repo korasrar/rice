@@ -1,4 +1,5 @@
 7zip
+adw-gtk-theme
 audacity
 awww
 base
@@ -7,8 +8,10 @@ bluez
 brightnessctl
 btop
 bun
+cava
 chromium
 clang
+cliphist
 cmatrix
 composer
 discord
@@ -109,6 +112,7 @@ virtualbox
 virtualbox-guest-iso
 vtk
 waybar
+wf-recorder
 wget
 wine
 wine-gecko

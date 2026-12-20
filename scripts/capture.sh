@@ -46,8 +46,9 @@ record() { # arguments de wf-recorder
     fi
     mkdir -p "$VIDEOS"
     if [ -z "${GIF:-}" ] && sink=$(pactl get-default-sink 2>/dev/null); then audio=(--audio="$sink.monitor"); fi
-    # H.264 exige des dimensions paires
-    wf-recorder "$@" "${audio[@]}" -x yuv420p -F 'crop=trunc(iw/2)*2:trunc(ih/2)*2' -f "$file" >/dev/null 2>&1 &
+    # H.264 exige des dimensions paires ; sans plage ni matrice explicites, les noirs sortent gris
+    wf-recorder "$@" "${audio[@]}" -x yuv420p -p color_range=tv -p colorspace=bt709 \
+        -F 'crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_range=tv:out_color_matrix=bt709' -f "$file" >/dev/null 2>&1 &
     qs ipc call capture started >/dev/null 2>&1
     wait $!
     [ -s "$file" ] || { notify-send -a Capture -u critical "L'enregistrement a échoué"; exit 1; }
