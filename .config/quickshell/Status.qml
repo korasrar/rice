@@ -11,6 +11,15 @@ Row {
     readonly property alias date: clock.date
     signal controlsClicked
 
+    // Enregistrement en cours : un clic l'arrête
+    StatusItem {
+        visible: Capture.recording
+        alert: true
+        icon: "\uf111"
+        text: Media.time(Capture.seconds)
+        onClicked: Capture.run("stop")
+    }
+
     // Réseau
     StatusItem {
         readonly property var devices: Networking.devices.values

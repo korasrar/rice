@@ -64,6 +64,10 @@ Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, lumin
 
 <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> : textes et images copiés. <kbd>Entrée</kbd> recopie, <kbd>Suppr</kbd> efface une ligne, et `cliphist wipe` vide tout.
 
+### Les captures
+
+<kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> : zone, fenêtre, écran, vidéo ou GIF. Tout est rangé dans `Captures`, dans ton dossier Images ou Vidéos. Pendant un enregistrement, un minuteur rose apparaît dans la barre : un clic l'arrête.
+
 ### Les notifications
 
 - **Clic** : ouvrir
@@ -93,7 +97,7 @@ L'historique est dans le panneau de contrôle. Un point rose sur son icône sign
 
 ```sh
 sudo pacman -S --needed git github-cli hyprland quickshell hyprpaper hyprlock hypridle bluez kitty \
-    fastfetch playerctl brightnessctl grim slurp wl-clipboard libnotify \
+    fastfetch playerctl brightnessctl grim slurp jq ffmpeg wl-clipboard libnotify \
     networkmanager upower wireplumber flatpak nautilus ttf-jetbrains-mono-nerd
 ```
 
@@ -175,6 +179,8 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>1</kbd> … <kbd>0</kbd> | changer de workspace |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>1</kbd> … <kbd>0</kbd> | y envoyer la fenêtre |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | capture d'une zone |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | menu captures, vidéo et GIF |
+| <kbd>Impr. écran</kbd> | capture de l'écran |
 | <kbd>Super</kbd> + <kbd>W</kbd> | relancer la barre |
 | <kbd>Super</kbd> + <kbd>M</kbd> | quitter Hyprland |
 

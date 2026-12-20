@@ -16,7 +16,7 @@ Picker {
         readonly property string thumb: `${Clips.thumbs}/${entry?.id}`
         implicitHeight: image ? 84 : 38
 
-        onEntryChanged: if (image) {
+        onEntryChanged: if (entry.image) {
             decoder.command = ["sh", "-c", 'umask 077; mkdir -p "$1" && printf "%s\\t" "$2" | cliphist decode > "$1/$2"', "_", Clips.thumbs, entry.id];
             decoder.running = true;
         }

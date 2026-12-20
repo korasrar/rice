@@ -23,15 +23,24 @@ ShellRoot {
                 active: Panels.isOpen("clipboard", scope.modelData.name)
                 Clipboard { screen: scope.modelData }
             }
+            LazyLoader {
+                active: Panels.isOpen("capture", scope.modelData.name)
+                CaptureMenu { screen: scope.modelData }
+            }
         }
     }
 
     NotifPopups {}
 
-    // qs ipc call <media|controls|overview|launcher|clipboard> toggle
+    // qs ipc call <media|controls|overview|launcher|clipboard|capture> toggle
     IpcHandler { target: "media"; function toggle(): void { Panels.toggle("media", ""); } }
     IpcHandler { target: "controls"; function toggle(): void { Panels.toggle("controls", ""); } }
     IpcHandler { target: "overview"; function toggle(): void { Panels.toggle("overview", ""); } }
     IpcHandler { target: "launcher"; function toggle(): void { Panels.toggle("launcher", ""); } }
     IpcHandler { target: "clipboard"; function toggle(): void { Panels.toggle("clipboard", ""); } }
+    IpcHandler {
+        target: "capture"
+        function toggle(): void { Panels.toggle("capture", ""); }
+        function started(): void { Capture.started(); } // appelé par scripts/capture.sh
+    }
 }
