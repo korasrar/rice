@@ -10,7 +10,7 @@ Singleton {
     property bool dnd: false
     property int unread: 0
     property var entries: [] // plus récente en premier
-    readonly property var popups: entries.filter(e => e.popup).slice(0, 5)
+    property var popups: [] // à l'écran, y compris pendant l'animation de sortie
     readonly property var history: entries.filter(e => !e.ephemeral)
 
     NotificationServer {
@@ -43,6 +43,9 @@ Singleton {
             entries = [entry, ...entries];
         }
         e.popup = !n.lastGeneration && (!dnd || e.critical);
+        if (e.popup && !popups.includes(e)) popups = [e, ...popups];
+        // 5 cartes au maximum à l'écran, les plus anciennes passent dans l'historique
+        popups.filter(x => x.popup).slice(5).forEach(x => x.expired());
         if (e.ephemeral && !e.popup) return remove(e);
         if (!e.ephemeral && !n.lastGeneration && Panels.kind !== "controls") unread++;
         if (history.length > historyMax) remove(history[history.length - 1]);
@@ -51,6 +54,7 @@ Singleton {
         if (!entries.includes(e)) return;
         entries = entries.filter(x => x !== e);
         e.notif = null;
+        e.popup = false;
         e.destroy(1000); // laisse finir l'animation de sortie
     }
     function remove(e) {

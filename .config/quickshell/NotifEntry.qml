@@ -19,6 +19,7 @@ QtObject {
     property var actions: []
     property bool canReply: false
     property date time: new Date()
+    property real cardHeight: 0 // renseignée par la carte à l'écran
     signal closed
     signal expired
 
@@ -56,6 +57,8 @@ QtObject {
         timer.sticky = asked === 0 || (asked < 0 && critical);
         timer.restart();
     }
+    onPopupChanged: if (!popup) leave.start(); else leave.stop()
+    property Timer leave: Timer { interval: 220; onTriggered: Notifs.popups = Notifs.popups.filter(x => x !== root) }
     onHeldChanged: if (!held) timer.restart()
 
     property Timer timer: Timer {

@@ -6,14 +6,11 @@ import QtQuick
 PanelWindow {
     id: win
     property bool replying: false
-    readonly property bool wanted: Notifs.popups.length > 0
 
     readonly property ShellScreen target: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
     screen: target
-    // Reste affichée le temps de l'animation de sortie ; le panneau montre déjà l'historique
-    visible: (wanted || linger.running) && !Panels.isOpen("controls", target?.name ?? "")
-    onWantedChanged: if (!wanted) linger.restart()
-    Timer { id: linger; interval: 300 }
+    // Cachée si le panneau est ouvert : il montre déjà l'historique
+    visible: Notifs.popups.length > 0 && !Panels.isOpen("controls", target?.name ?? "")
 
     anchors { top: true; right: true }
     margins { top: Theme.margin; right: Theme.margin }
@@ -27,39 +24,44 @@ PanelWindow {
     // Le clavier n'est pris que pour écrire une réponse
     WlrLayershell.keyboardFocus: replying ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
+    // Somme des hauteurs réelles au-dessus d'une carte (null : toute la pile)
+    function offsetOf(entry) {
+        let y = 0;
+        for (const e of Notifs.popups) {
+            if (e === entry) break;
+            if (e.popup) y += e.cardHeight + 8;
+        }
+        return y;
+    }
+
     Item {
         id: area
         width: parent.width
-        height: Math.min(list.contentHeight, parent.height)
-    }
-    ListView {
-        id: list
-        anchors.fill: parent
-        interactive: false
-        spacing: 8
-        model: ScriptModel { values: Notifs.popups }
-        delegate: NotifCard {
-            required property var modelData
-            width: list.width
-            entry: modelData
-            onReplyingChanged: win.replying = replying
-            Component.onDestruction: if (replying) win.replying = false
-        }
-        add: Transition {
-            NumberAnimation { property: "x"; from: 80; to: 0; duration: Theme.anim; easing.type: Easing.OutQuint }
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 160 }
-        }
-        remove: Transition {
-            NumberAnimation { property: "x"; to: 80; duration: 200; easing.type: Easing.InQuad }
-            NumberAnimation { property: "opacity"; to: 0; duration: 200 }
-        }
-        removeDisplaced: Transition {
-            NumberAnimation { property: "y"; duration: Theme.anim; easing.type: Easing.OutQuint }
-        }
-        // Pas d'animation de y à l'arrivée : la nouvelle carte peut encore changer de hauteur
-        addDisplaced: Transition {
-            NumberAnimation { property: "x"; to: 0; duration: 120 }
-            NumberAnimation { property: "opacity"; to: 1; duration: 120 }
+        height: Math.min(win.offsetOf(null), win.height)
+
+        Repeater {
+            model: ScriptModel { values: Notifs.popups }
+            NotifCard {
+                id: card
+                required property var modelData
+                readonly property bool shown: modelData?.popup ?? false
+                property bool placed: false // pas de glissement vertical à l'arrivée
+
+                width: area.width
+                entry: modelData
+                y: win.offsetOf(modelData)
+                x: placed && shown ? 0 : 80
+                opacity: placed && shown ? 1 : 0
+                enabled: shown
+                Component.onCompleted: placed = true
+                Behavior on x { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutQuint } }
+                Behavior on opacity { NumberAnimation { duration: 180 } }
+                Behavior on y { enabled: card.opacity === 1; NumberAnimation { duration: 200; easing.type: Easing.OutQuint } }
+
+                Binding { target: card.modelData; property: "cardHeight"; value: card.height }
+                onReplyingChanged: win.replying = replying
+                Component.onDestruction: if (replying) win.replying = false
+            }
         }
     }
 }
