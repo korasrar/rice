@@ -1,29 +1,25 @@
 //@ pragma UseQApplication
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
 
 ShellRoot {
-    id: root
-    // Écran dont le lecteur est déplié
-    property string openOn: ""
-    function toggle(name) { openOn = openOn === name ? "" : name; }
-
     Variants {
         model: Quickshell.screens
-        Bar {
+        Scope {
+            id: scope
             required property ShellScreen modelData
-            screen: modelData
-            mediaOpen: root.openOn === modelData.name
-            onMediaToggled: root.toggle(modelData.name)
-            onMediaClosed: root.openOn = ""
+            Bar { screen: scope.modelData }
+            // Chargé seulement à l'ouverture : aucune capture de fenêtre en arrière-plan
+            LazyLoader {
+                active: Panels.isOpen("overview", scope.modelData.name)
+                Overview { screen: scope.modelData }
+            }
         }
     }
 
-    // qs ipc call media toggle
-    IpcHandler {
-        target: "media"
-        function toggle(): void { root.toggle(Hyprland.focusedMonitor?.name ?? ""); }
-    }
+    // qs ipc call <media|controls|overview> toggle
+    IpcHandler { target: "media"; function toggle(): void { Panels.toggle("media", ""); } }
+    IpcHandler { target: "controls"; function toggle(): void { Panels.toggle("controls", ""); } }
+    IpcHandler { target: "overview"; function toggle(): void { Panels.toggle("overview", ""); } }
 }

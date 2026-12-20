@@ -9,6 +9,7 @@ Row {
     spacing: 16
     readonly property alias clockHovered: clockHover.hovered
     readonly property alias date: clock.date
+    signal controlsClicked
 
     // Réseau
     StatusItem {
@@ -68,5 +69,12 @@ Row {
         onClicked: showDate = !showDate
         HoverHandler { id: clockHover }
         SystemClock { id: clock; precision: SystemClock.Minutes }
+    }
+
+    // Panneau de contrôle
+    IconButton {
+        anchors.verticalCenter: parent.verticalCenter
+        icon: "\uf1de"
+        onClicked: root.controlsClicked()
     }
 }

@@ -41,6 +41,19 @@
 - **Au centre** : le lecteur de musique. Un clic le déplie, avec la pochette, la progression et le choix du lecteur.
 - **À droite** : Wi-Fi, RAM, batterie et horloge. Passe la souris sur l'heure, un calendrier apparaît ♪
 
+### L'overview
+
+Tous les workspaces d'un coup, avec les fenêtres en direct. <kbd>Super</kbd> + <kbd>Tab</kbd> pour l'ouvrir.
+
+- **Clic** : aller à la fenêtre ou au workspace
+- **Glisser** : envoyer la fenêtre sur un autre workspace
+- **Clic molette** : fermer la fenêtre
+- **Clavier** : flèches et <kbd>Entrée</kbd>, ou directement le numéro
+
+### Le panneau de contrôle
+
+Wi-Fi, ne pas déranger, volume (même par application), micro, luminosité et alimentation. <kbd>Super</kbd> + <kbd>A</kbd>, ou l'icône tout à droite de la barre.
+
 ### La palette
 
 | | Couleur | Pour |
@@ -117,6 +130,8 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 |---|---|
 | <kbd>Super</kbd> + <kbd>Q</kbd> | terminal |
 | <kbd>Super</kbd> + <kbd>R</kbd> | lanceur d'applications |
+| <kbd>Super</kbd> + <kbd>Tab</kbd> | overview |
+| <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
 | <kbd>Super</kbd> + <kbd>N</kbd> | navigateur |
 | <kbd>Super</kbd> + <kbd>E</kbd> | fichiers |
 | <kbd>Super</kbd> + <kbd>T</kbd> | VS Code |
