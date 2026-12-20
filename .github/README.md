@@ -178,6 +178,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | l'écran de verrouillage | `~/.config/hypr/hyprlock.conf` |
 | les notifications | `~/.config/quickshell/NotifCard.qml` |
 | les couleurs du terminal | `~/.config/kitty/current-theme.conf` |
+| le prompt (powerlevel10k) | `~/.p10k.zsh` |
 
 La barre se recharge toute seule à chaque enregistrement ♡
 
