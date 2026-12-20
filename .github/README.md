@@ -60,6 +60,10 @@ Wi-Fi, Bluetooth, ne pas déranger, volume (même par application), micro, lumin
 
 <kbd>Super</kbd> + <kbd>R</kbd>, puis tape : il trouve les applications, les fenêtres ouvertes, et fait les calculs. <kbd>Entrée</kbd> lance, ou copie le résultat.
 
+### Le presse-papiers
+
+<kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> : textes et images copiés. <kbd>Entrée</kbd> recopie, <kbd>Suppr</kbd> efface une ligne, et `cliphist wipe` vide tout.
+
 ### Les notifications
 
 - **Clic** : ouvrir
@@ -158,6 +162,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>R</kbd> | lanceur d'applications |
 | <kbd>Super</kbd> + <kbd>Tab</kbd> | overview |
 | <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | historique du presse-papiers |
 | <kbd>Super</kbd> + <kbd>L</kbd> | verrouiller |
 | <kbd>Super</kbd> + <kbd>N</kbd> | navigateur |
 | <kbd>Super</kbd> + <kbd>E</kbd> | fichiers |

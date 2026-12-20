@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 
-// Un seul panneau ouvert à la fois : "media", "controls", "overview" ou "launcher"
+// Un seul panneau ouvert à la fois (media, controls, overview, launcher...)
 Singleton {
     property string kind: ""
     property string screen: ""
