@@ -36,9 +36,10 @@ ShellRoot {
 
     NotifPopups {}
 
-    // qs ipc call <media|controls|overview|launcher|clipboard|capture|wallpaper> toggle
+    // qs ipc call <media|controls|dev|overview|launcher|clipboard|capture|wallpaper> toggle
     IpcHandler { target: "media"; function toggle(): void { Panels.toggle("media", ""); } }
     IpcHandler { target: "controls"; function toggle(): void { Panels.toggle("controls", ""); } }
+    IpcHandler { target: "dev"; function toggle(): void { Panels.toggle("dev", ""); } }
     IpcHandler { target: "overview"; function toggle(): void { Panels.toggle("overview", ""); } }
     IpcHandler { target: "launcher"; function toggle(): void { Panels.toggle("launcher", ""); } }
     IpcHandler { target: "clipboard"; function toggle(): void { Panels.toggle("clipboard", ""); } }

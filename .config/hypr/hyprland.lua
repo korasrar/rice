@@ -178,6 +178,7 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd([[hyprctl dispatch 'hl.dsp.focus({ window = "class:spotatui" })' | grep -qx ok || kitty --class spotatui spotatui]]))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/scripts/lock.sh"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call controls toggle"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call dev toggle"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/scripts/capture.sh zone"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("qs ipc call capture toggle"))
 hl.bind("Print", hl.dsp.exec_cmd("~/scripts/capture.sh ecran"))

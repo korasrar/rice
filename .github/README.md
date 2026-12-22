@@ -166,6 +166,7 @@ yay -S --needed - < ~/.config/rice/packages-aur.txt
 | <kbd>Super</kbd> + <kbd>R</kbd> | lanceur d'applications |
 | <kbd>Super</kbd> + <kbd>Tab</kbd> | overview |
 | <kbd>Super</kbd> + <kbd>A</kbd> | panneau de contrôle |
+| <kbd>Super</kbd> + <kbd>D</kbd> | projets : git, CI, Docker, et Claude en un clic (liste dans `~/.config/dev-cockpit/projects`) |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | historique du presse-papiers |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | choisir le fond d'écran |
 | <kbd>Super</kbd> + <kbd>Z</kbd> | Spotify dans le terminal (`spotatui`) |
